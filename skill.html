@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skills Management</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="~/bootstrap-icons-1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="~/css/visionfundcss.css" rel="stylesheet" />
+    
+</head>
+<body>
+
+<div class="skills-page">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="skills-card card">
+
+                    <!-- Header -->
+                    <div class="card-header">
+                        <h4 class="card-title">
+                            <i class="bi bi-trophy"></i> Skills & Competencies
+                            <span class="badge bg-primary rounded-pill ms-2" style="font-size: 0.75rem;">12 Skills</span>
+                        </h4>
+                        <div class="d-flex gap-2">
+                            <button class="add-skill-btn" data-bs-toggle="modal" data-bs-target="#addSkillModal">
+                                <i class="bi bi-plus-circle"></i> Add Skill
+                            </button>
+                            <a href="#" class="view-all-link">
+                                <i class="bi bi-arrow-right"></i> View All
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+
+                        <!-- Toolbar -->
+                        <div class="skills-toolbar">
+                            <div class="search-box">
+                                <i class="bi bi-search"></i>
+                                <input type="text" placeholder="Search skills..." id="searchSkills" />
+                            </div>
+                            <div class="filter-group">
+                                <button class="btn-filter active" data-filter="all">All</button>
+                                <button class="btn-filter" data-filter="technical">Technical</button>
+                                <button class="btn-filter" data-filter="soft">Soft Skills</button>
+                                <button class="btn-filter" data-filter="language">Languages</button>
+                            </div>
+                        </div>
+
+                        <!-- Skills by Category -->
+                        <div id="skillsContainer">
+
+                            <!-- Category: Technical Skills -->
+                            <div class="skill-category" data-category="technical">
+                                <div class="skill-category-header">
+                                    <h5><i class="bi bi-code-square me-2 text-primary"></i>Technical Skills</h5>
+                                    <span class="badge">5 Skills</span>
+                                </div>
+                                <div class="skill-grid">
+                                    <!-- Skill Item -->
+                                    <div class="skill-item" data-skill="C#">
+                                        <div class="skill-top">
+                                            <h6 class="skill-name">C# / .NET Core</h6>
+                                            <span class="level-badge expert">Expert</span>
+                                        </div>
+                                        <div class="skill-progress">
+                                            <div class="progress-fill expert"></div>
+                                        </div>
+                                        <p class="skill-description">Building enterprise applications with ASP.NET Core, Entity Framework, and Web APIs</p>
+                                        <div class="skill-meta">
+                                            <span><i class="bi bi-clock"></i> 5+ years</span>
+                                            <span><i class="bi bi-award"></i> Certified</span>
+                                        </div>
+                                        <div class="skill-actions">
+                                            <button class="btn btn-outline-primary btn-sm">Edit</button>
+                                            <button class="btn btn-outline-danger btn-sm">Remove</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="skill-item" data-skill="JavaScript">
+                                        <div class="skill-top">
+                                            <h6 class="skill-name">JavaScript / TypeScript</h6>
+                                            <span class="level-badge advanced">Advanced</span>
+                                        </div>
+                                        <div class="skill-progress">
+                                            <div class="progress-fill advanced"></div>
+                                        </div>
+                                        <p class="skill-description">Frontend development with React, Angular, and Node.js</p>
+                                        <div class="skill-meta">
+                                            <span><i class="bi bi-clock"></i> 4+ years</span>
+                                        </div>
+                                        <div class="skill-actions">
+                                            <button class="btn btn-outline-primary btn-sm">Edit</button>
+                                            <button class="btn btn-outline-danger btn-sm">Remove</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="skill-item" data-skill="SQL">
+                                        <div class="skill-top">
+                                            <h6 class="skill-name">SQL Server</h6>
+                                            <span class="level-badge advanced">Advanced</span>
+                                        </div>
+                                        <div class="skill-progress">
+                                            <div class="progress-fill advanced"></div>
+                                        </div>
+                                        <p class="skill-description">Database design, optimization, T-SQL, and SSIS</p>
+                                        <div class="skill-meta">
+                                            <span><i class="bi bi-clock"></i> 4+ years</span>
+                                        </div>
+                                        <div class="skill-actions">
+                                            <button class="btn btn-outline-primary btn-sm">Edit</button>
+                                            <button class="btn btn-outline-danger btn-sm">Remove</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="skill-item" data-skill="Azure">
+                                        <div class="skill-top">
+                                            <h6 class="skill-name">Azure Cloud</h6>
+                                            <span class="level-badge intermediate">Intermediate</span>
+                                        </div>
+                                        <div class="skill-progress">
+                                            <div class="progress-fill intermediate"></div>
+                                        </div>
+                                        <p class="skill-description">Azure Functions, App Services, and DevOps pipelines</p>
+                                        <div class="skill-meta">
+                                            <span><i class="bi bi-clock"></i> 2+ years</span>
+                                        </div>
+                                        <div class="skill-actions">
+                                            <button class="btn btn-outline-primary btn-sm">Edit</button>
+                                            <button class="btn btn-outline-danger btn-sm">Remove</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="skill-item" data-skill="Docker">
+                                        <div class="skill-top">
+                                            <h6 class="skill-name">Docker / Kubernetes</h6>
+                                            <span class="level-badge beginner">Beginner</span>
+                                        </div>
+                                        <div class="skill-progress">
+                                            <div class="progress-fill beginner"></div>
+                                        </div>
+                                        <p class="skill-description">Containerization and orchestration</p>
+                                        <div class="skill-meta">
+                                            <span><i class="bi bi-clock"></i> 1+ years</span>
+                                        </div>
+                                        <div class="skill-actions">
+                                            <button class="btn btn-outline-primary btn-sm">Edit</button>
+                                            <button class="btn btn-outline-danger btn-sm">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Category: Soft Skills -->
+                            <div class="skill-category" data-category="soft">
+                                <div class="skill-category-header">
+                                    <h5><i class="bi bi-people me-2 text-success"></i>Soft Skills</h5>
+                                    <span class="badge">3 Skills</span>
+                                </div>
+                                <div class="skill-grid">
+                                    <div class="skill-item" data-skill="Leadership">
+                                        <div class="skill-top">
+                                            <h6 class="skill-name">Leadership</h6>
+                                            <span class="level-badge advanced">Advanced</span>
+                                        </div>
+                                        <div class="skill-progress">
+                                            <div class="progress-fill advanced"></div>
+                                        </div>
+                                        <p class="skill-description">Leading cross-functional teams and mentoring junior developers</p>
+                                        <div class="skill-meta">
+                                            <span><i class="bi bi-clock"></i> 6+ years</span>
+                                        </div>
+                                        <div class="skill-actions">
+                                            <button class="btn btn-outline-primary btn-sm">Edit</button>
+                                            <button class="btn btn-outline-danger btn-sm">Remove</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="skill-item" data-skill="Communication">
+                                        <div class="skill-top">
+                                            <h6 class="skill-name">Communication</h6>
+                                            <span class="level-badge expert">Expert</span>
+                                        </div>
+                                        <div class="skill-progress">
+                                            <div class="progress-fill expert"></div>
+                                        </div>
+                                        <p class="skill-description">Technical documentation, presentations, and stakeholder communication</p>
+                                        <div class="skill-meta">
+                                            <span><i class="bi bi-clock"></i> 8+ years</span>
+                                        </div>
+                                        <div class="skill-actions">
+                                            <button class="btn btn-outline-primary btn-sm">Edit</button>
+                                            <button class="btn btn-outline-danger btn-sm">Remove</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="skill-item" data-skill="Problem Solving">
+                                        <div class="skill-top">
+                                            <h6 class="skill-name">Problem Solving</h6>
+                                            <span class="level-badge expert">Expert</span>
+                                        </div>
+                                        <div class="skill-progress">
+                                            <div class="progress-fill expert"></div>
+                                        </div>
+                                        <p class="skill-description">Root cause analysis and critical thinking for complex issues</p>
+                                        <div class="skill-meta">
+                                            <span><i class="bi bi-clock"></i> 7+ years</span>
+                                        </div>
+                                        <div class="skill-actions">
+                                            <button class="btn btn-outline-primary btn-sm">Edit</button>
+                                            <button class="btn btn-outline-danger btn-sm">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Category: Languages -->
+                            <div class="skill-category" data-category="language">
+                                <div class="skill-category-header">
+                                    <h5><i class="bi bi-translate me-2 text-info"></i>Languages</h5>
+                                    <span class="badge">4 Skills</span>
+                                </div>
+                                <div class="skill-grid">
+                                    <div class="skill-item" data-skill="English">
+                                        <div class="skill-top">
+                                            <h6 class="skill-name">English</h6>
+                                            <span class="level-badge expert">Fluent</span>
+                                        </div>
+                                        <div class="skill-progress">
+                                            <div class="progress-fill expert"></div>
+                                        </div>
+                                        <p class="skill-description">Professional working proficiency</p>
+                                        <div class="skill-meta">
+                                            <span><i class="bi bi-globe"></i> Native</span>
+                                        </div>
+                                        <div class="skill-actions">
+                                            <button class="btn btn-outline-primary btn-sm">Edit</button>
+                                            <button class="btn btn-outline-danger btn-sm">Remove</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="skill-item" data-skill="Amharic">
+                                        <div class="skill-top">
+                                            <h6 class="skill-name">Amharic</h6>
+                                            <span class="level-badge expert">Fluent</span>
+                                        </div>
+                                        <div class="skill-progress">
+                                            <div class="progress-fill expert"></div>
+                                        </div>
+                                        <p class="skill-description">Native speaker</p>
+                                        <div class="skill-meta">
+                                            <span><i class="bi bi-globe"></i> Native</span>
+                                        </div>
+                                        <div class="skill-actions">
+                                            <button class="btn btn-outline-primary btn-sm">Edit</button>
+                                            <button class="btn btn-outline-danger btn-sm">Remove</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="skill-item" data-skill="French">
+                                        <div class="skill-top">
+                                            <h6 class="skill-name">French</h6>
+                                            <span class="level-badge intermediate">Intermediate</span>
+                                        </div>
+                                        <div class="skill-progress">
+                                            <div class="progress-fill intermediate"></div>
+                                        </div>
+                                        <p class="skill-description">Basic conversation and reading comprehension</p>
+                                        <div class="skill-meta">
+                                            <span><i class="bi bi-clock"></i> 2 years</span>
+                                        </div>
+                                        <div class="skill-actions">
+                                            <button class="btn btn-outline-primary btn-sm">Edit</button>
+                                            <button class="btn btn-outline-danger btn-sm">Remove</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="skill-item" data-skill="Arabic">
+                                        <div class="skill-top">
+                                            <h6 class="skill-name">Arabic</h6>
+                                            <span class="level-badge beginner">Beginner</span>
+                                        </div>
+                                        <div class="skill-progress">
+                                            <div class="progress-fill beginner"></div>
+                                        </div>
+                                        <p class="skill-description">Basic phrases and greetings</p>
+                                        <div class="skill-meta">
+                                            <span><i class="bi bi-clock"></i> 6 months</span>
+                                        </div>
+                                        <div class="skill-actions">
+                                            <button class="btn btn-outline-primary btn-sm">Edit</button>
+                                            <button class="btn btn-outline-danger btn-sm">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Empty State (hidden by default) -->
+                        <div class="empty-state" id="emptyState" style="display: none;">
+                            <i class="bi bi-search"></i>
+                            <h5>No skills found</h5>
+                            <p class="text-muted">Try adjusting your search or filter criteria</p>
+                            <button class="add-skill-btn mt-2" data-bs-toggle="modal" data-bs-target="#addSkillModal">
+                                <i class="bi bi-plus-circle"></i> Add a skill
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Skill Modal -->
+<div class="modal fade" id="addSkillModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 16px; border: none; box-shadow: 0 12px 40px rgba(0,0,0,0.15);">
+            <div class="modal-header" style="border-bottom: 1px solid rgba(0,0,0,0.04); padding: 1.25rem 1.5rem;">
+                <h5 class="modal-title fw-bold" style="color: #1a2634;">
+                    <i class="bi bi-plus-circle me-2 text-primary"></i>Add New Skill
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" style="padding: 1.5rem;">
+                <form id="addSkillForm">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" style="font-size: 0.85rem;">Skill Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" style="border-radius: 30px; border: 1px solid #dce3ed; padding: 10px 18px;" placeholder="e.g. React, Python, Leadership" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" style="font-size: 0.85rem;">Category</label>
+                        <select class="form-select" style="border-radius: 30px; border: 1px solid #dce3ed; padding: 10px 18px;">
+                            <option>Technical</option>
+                            <option>Soft Skills</option>
+                            <option>Languages</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" style="font-size: 0.85rem;">Proficiency Level</label>
+                        <select class="form-select" style="border-radius: 30px; border: 1px solid #dce3ed; padding: 10px 18px;">
+                            <option>Beginner</option>
+                            <option>Intermediate</option>
+                            <option>Advanced</option>
+                            <option>Expert</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" style="font-size: 0.85rem;">Description</label>
+                        <textarea class="form-control" rows="3" style="border-radius: 16px; border: 1px solid #dce3ed; padding: 10px 18px;" placeholder="Describe your experience with this skill..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer" style="border-top: 1px solid rgba(0,0,0,0.04); padding: 1rem 1.5rem;">
+                <button type="button" class="btn btn-modern-outline" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" style="border-radius: 30px; padding: 8px 28px; background: linear-gradient(135deg, #0A2F87, #1a4a9e); border: none;">
+                    <i class="bi bi-check-circle me-1"></i> Add Skill
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Search functionality
+    document.getElementById('searchSkills').addEventListener('input', function() {
+        const query = this.value.toLowerCase();
+        const items = document.querySelectorAll('.skill-item');
+        let visibleCount = 0;
+
+        items.forEach(item => {
+            const skillName = item.dataset.skill?.toLowerCase() || '';
+            const description = item.querySelector('.skill-description')?.textContent?.toLowerCase() || '';
+            const matches = skillName.includes(query) || description.includes(query);
+            item.style.display = matches ? '' : 'none';
+            if (matches) visibleCount++;
+        });
+
+        // Show/hide empty state
+        document.getElementById('emptyState').style.display = visibleCount === 0 ? 'block' : 'none';
+    });
+
+    // Filter functionality
+    document.querySelectorAll('.btn-filter').forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Toggle active class
+            document.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            const filter = this.dataset.filter;
+            const categories = document.querySelectorAll('.skill-category');
+
+            categories.forEach(category => {
+                if (filter === 'all' || category.dataset.category === filter) {
+                    category.style.display = '';
+                } else {
+                    category.style.display = 'none';
+                }
+            });
+
+            // Reset search
+            document.getElementById('searchSkills').value = '';
+        });
+    });
+</script>
+
+</body>
+</html>
