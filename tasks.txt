@@ -1,0 +1,5 @@
+Nane                     Asignments 
+Belay                    modify the Education page and create header section of the index.html page
+Adane                    modify the Experience page and create body section of the index.html page
+Negash                   modify the skill page and create footer section of the index.html page
+Mulualem                 code reviewer 
